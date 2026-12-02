@@ -10,6 +10,12 @@
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#1e3a8a",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://invites360.github.io/olympiavolley/manifest.webmanifest"
+    }
+  ],
   "icons": [
     {
       "src": "icon-192.png",
