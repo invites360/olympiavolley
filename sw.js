@@ -2,7 +2,7 @@
 // - pagine: prima la rete, se offline la copia in cache (l'app si apre anche senza connessione)
 // - file statici con hash (_expo/static, assets): prima la cache
 // - dati Supabase (altro dominio): mai in cache, sempre dalla rete
-const VERSIONE = '1.0.1-1796205905970';
+const VERSIONE = '1.0.1-1796738245460';
 const BASE = '/olympiavolley'; // es. "/olympiapp" oppure "" per la radice
 const CACHE = 'olympia-' + VERSIONE;
 const SHELL = [BASE + '/', BASE + '/index.html', BASE + '/manifest.webmanifest', BASE + '/icon-192.png'];
