@@ -2,7 +2,7 @@
 // - pagine: prima la rete, se offline la copia in cache (l'app si apre anche senza connessione)
 // - file statici con hash (_expo/static, assets): prima la cache
 // - dati Supabase (altro dominio): mai in cache, sempre dalla rete
-const VERSIONE = '1.0.1-1797240032413';
+const VERSIONE = '1.0.1-1797243188404';
 const BASE = '/olympiavolley'; // es. "/olympiapp" oppure "" per la radice
 const CACHE = 'olympia-' + VERSIONE;
 const SHELL = [BASE + '/', BASE + '/index.html', BASE + '/manifest.webmanifest', BASE + '/icon-192.png'];
@@ -30,7 +30,10 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((r) => {
-          if (r.ok) caches.open(CACHE).then((c) => c.put(BASE + '/index.html', r.clone()));
+          if (r.ok) {
+            const copia = r.clone(); // va clonata subito, prima che il browser legga la risposta
+            caches.open(CACHE).then((c) => c.put(BASE + '/index.html', copia));
+          }
           return r;
         })
         .catch(() => caches.match(BASE + '/index.html')),
